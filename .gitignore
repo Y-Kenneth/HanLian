@@ -1,0 +1,18 @@
+# Build output
+.gradle/
+build/
+.cxx/
+.externalNativeBuild/
+captures/
+/app/release/
+
+# Files of this computer
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# The key of the signed APK stays private
+*.jks
+*.keystore
+keystore.properties

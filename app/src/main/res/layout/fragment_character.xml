@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/tv_text"
+        style="@style/Widget.HanLian.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="14dp"
+        android:paddingHorizontal="24dp"
+        android:textSize="25sp" />
+
+    <com.example.hanlian.view.HandView
+        android:id="@+id/hand_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_weight="1"
+        android:background="@drawable/paper"
+        android:contentDescription="@string/trace_area" />
+
+    <LinearLayout
+        android:id="@+id/panel_tools"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="24dp">
+
+        <Button
+            android:id="@+id/btn_undo"
+            style="@style/Widget.HanLian.Button.Tool"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text="@string/undo"
+            app:icon="@drawable/ic_back" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btn_clear"
+            style="@style/Widget.HanLian.Button.Tool"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:text="@string/clear"
+            app:icon="@drawable/ic_again" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/panel_compare"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="12dp"
+            android:paddingStart="24dp"
+            android:paddingVertical="16dp">
+
+            <TextView
+                android:id="@+id/tv_written"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textSize="14sp" />
+
+            <com.example.hanlian.view.HandView
+                android:id="@+id/written_view"
+                android:layout_width="match_parent"
+                android:layout_height="170dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/primary"
+            android:orientation="vertical"
+            android:paddingEnd="24dp"
+            android:paddingStart="12dp"
+            android:paddingVertical="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="@string/right_answer"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="@color/on_primary"
+                android:textSize="14sp" />
+
+            <com.example.hanlian.view.StrokeView
+                android:id="@+id/right_view"
+                android:layout_width="match_parent"
+                android:layout_height="170dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

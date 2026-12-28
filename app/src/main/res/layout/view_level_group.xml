@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/level_group"
+    android:layout_width="match_parent"
+    android:layout_height="46dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="14dp">
+
+    <RadioButton
+        android:id="@+id/btn_level1"
+        style="@style/Widget.HanLian.Level"
+        android:text="@string/hsk_1" />
+
+    <RadioButton
+        android:id="@+id/btn_level2"
+        style="@style/Widget.HanLian.Level"
+        android:text="@string/hsk_2" />
+
+    <RadioButton
+        android:id="@+id/btn_level3"
+        style="@style/Widget.HanLian.Level"
+        android:text="@string/hsk_3" />
+
+    <RadioButton
+        android:id="@+id/btn_level4"
+        style="@style/Widget.HanLian.Level"
+        android:text="@string/hsk_4" />
+
+    <RadioButton
+        android:id="@+id/btn_level5"
+        style="@style/Widget.HanLian.Level"
+        android:text="@string/hsk_5" />
+
+    <RadioButton
+        android:id="@+id/btn_level6"
+        style="@style/Widget.HanLian.Level"
+        android:text="@string/hsk_6" />
+</RadioGroup>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="surface">#0B0C0E</color>
+    <color name="on_surface">#F4F5F7</color>
+    <color name="on_surface_variant">#A2A6B0</color>
+    <color name="outline">#4A4D55</color>
+    <color name="outline_variant">#2A2D33</color>
+    <color name="ink">#24272E</color>
+    <color name="disabled">#16181C</color>
+    <color name="ghost">#2A2D33</color>
+    <color name="message">#3A3E46</color>
+</resources>

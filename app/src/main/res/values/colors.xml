@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="logo_black">#0B0C0E</color>
+    <color name="logo_blue">#7F93FF</color>
+    <color name="logo_white">#FFFFFF</color>
+    <color name="opening_line">#2E3138</color>
+
+    <color name="primary">@color/logo_blue</color>
+    <color name="on_primary">@color/logo_black</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#0B0C0E</color>
+    <color name="on_surface_variant">#5A5E67</color>
+    <color name="outline">#C9CCD3</color>
+    <color name="outline_variant">#DCDEE3</color>
+    <color name="ink">#0B0C0E</color>
+    <color name="on_ink">#FFFFFF</color>
+    <color name="on_ink_variant">#A2A6B0</color>
+    <color name="ink_line">#4A4D55</color>
+    <color name="disabled">#F1F2F5</color>
+    <color name="ghost">#E4E6EA</color>
+    <color name="tint">#267F93FF</color>
+    <color name="message">#2E3138</color>
+    <color name="opening_far">#1B1E25</color>
+    <color name="cover_tint">#DEE3FF</color>
+    <color name="box_line">#767A84</color>
+</resources>

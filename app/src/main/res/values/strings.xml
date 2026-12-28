@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">汉练 HanLian</string>
+    <string name="title_first">汉</string>
+    <string name="title_second">练</string>
+    <string name="title_latin">HanLian</string>
+    <string name="preparing">Getting the words ready</string>
+    <string name="words_ready">%1$,d of %2$,d</string>
+
+    <string name="tab_words">Dictionary</string>
+    <string name="tab_practice">练习</string>
+
+    <string name="all">All</string>
+    <string name="saved">Saved</string>
+    <string name="level_1">1</string>
+    <string name="level_2">2</string>
+    <string name="level_3">3</string>
+    <string name="level_4">4</string>
+    <string name="level_5">5</string>
+    <string name="level_6">6</string>
+    <string name="all_levels">All levels</string>
+    <string name="hsk_1">HSK 1</string>
+    <string name="hsk_2">HSK 2</string>
+    <string name="hsk_3">HSK 3</string>
+    <string name="hsk_4">HSK 4</string>
+    <string name="hsk_5">HSK 5</string>
+    <string name="hsk_6">HSK 6</string>
+    <string name="hsk_level">HSK %1$d</string>
+
+    <string name="search_hint">Hanzi, pinyin or English</string>
+    <string name="clear_search">Clear the search</string>
+    <string name="close_all">Close all</string>
+    <string name="small">Small</string>
+    <string name="large">Large</string>
+    <plurals name="words">
+        <item quantity="one">%1$,d word</item>
+        <item quantity="other">%1$,d words</item>
+    </plurals>
+    <string name="nothing_found">No word found. Try pinyin without tones.</string>
+    <string name="nothing_here">No word found here. Choose All to search every level.</string>
+    <string name="nothing_saved">No saved words yet. Open a word and tap the star.</string>
+    <string name="open_letter">Open or close this letter</string>
+
+    <string name="listen">Listen</string>
+    <string name="save_word">Save this word</string>
+    <string name="remove_word">Remove from saved words</string>
+    <string name="show_strokes">Show strokes</string>
+    <string name="write_it">Write it</string>
+    <string name="back">Back</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="sound_failed">The sound could not be played.</string>
+    <string name="word_missing">This word is not available.</string>
+
+    <string name="write_start">start with stroke 1</string>
+    <string name="stroke_position">stroke %1$d of %2$d</string>
+    <string name="start_again">start again</string>
+    <string name="show_hanzi">Show hanzi</string>
+    <string name="hide_hanzi">Hide hanzi</string>
+    <string name="again">Again</string>
+    <string name="done">Done</string>
+    <string name="trace_area">Paper to write on</string>
+    <string name="right_order">Right order</string>
+    <string name="next_character">Go on with the next hanzi.</string>
+    <string name="word_written">You can write %1$s.</string>
+    <string name="wrong_order">Wrong order</string>
+    <string name="wrong_order_text">That was stroke %1$d. Stroke %2$d comes first.</string>
+    <string name="wrong_direction">Wrong direction</string>
+    <string name="wrong_direction_text">Write stroke %1$d from the other end.</string>
+    <string name="unclear">Not clear</string>
+    <string name="unclear_text">Write stroke %1$d once more, a little larger.</string>
+
+    <string name="workbook">练习册 %1$d</string>
+    <string name="workbook_english">Workbook %1$d</string>
+    <string name="book_title">HSK %1$d, 练习册 %2$d</string>
+    <string-array name="level_about">
+        <item>Single words and short sentences, with pinyin.</item>
+        <item>Short dialogues and your first characters, with pinyin.</item>
+        <item>Short texts without pinyin. You write your first sentences.</item>
+        <item>Longer dialogues and texts. You write 80 characters.</item>
+        <item>Stories and articles. You write 200 characters.</item>
+        <item>Interviews and long articles at natural speed. You write 300 characters.</item>
+    </string-array>
+    <integer-array name="level_minutes">
+        <item>35</item>
+        <item>55</item>
+        <item>78</item>
+        <item>80</item>
+        <item>105</item>
+        <item>120</item>
+    </integer-array>
+    <string name="like_the_test">%1$d questions like the real test, which takes %2$d minutes.</string>
+    <string name="your_score">Your score is %1$d of %2$d.</string>
+    <string name="your_answers">%1$d right, %2$d wrong, %3$d empty</string>
+    <string-array name="sections">
+        <item>Listening</item>
+        <item>Reading</item>
+        <item>Writing</item>
+    </string-array>
+    <string name="count_of">%1$d of %2$d</string>
+    <string name="count_right">%1$d of %2$d right</string>
+    <string name="compare">Compare</string>
+    <string name="start">Start</string>
+    <string name="continue_paper">Continue</string>
+    <string name="getting_paper">Getting the workbook</string>
+    <string name="book_failed">This workbook needs the internet. Please try again.</string>
+    <string name="answer_sheet">Answer sheet</string>
+    <string name="do_it_again">Do it again</string>
+    <string name="again_question">Do it again?</string>
+    <string name="again_text">Your answers and your score in this workbook will be deleted.</string>
+    <string name="cancel">Cancel</string>
+    <string name="see_result">See the result</string>
+
+    <string name="close_paper">Close the workbook</string>
+    <string name="part_title">%1$s %2$d</string>
+    <string name="skip">Skip</string>
+    <string name="finish">Finish</string>
+    <string name="result">Result</string>
+    <string name="picture_answer">Picture %1$s</string>
+    <string name="missing_part">Character with a missing part</string>
+
+    <string name="tap_play">Tap play to listen</string>
+    <string name="playing">Playing</string>
+    <string name="paused">Paused</string>
+    <string name="finished">Finished</string>
+    <string name="let_go">Let go to play from here</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="back_3">Back 3 s</string>
+    <string name="from_start">From the start</string>
+    <string name="sound_position">Position in the sound</string>
+    <string name="time">%1$s / %2$s</string>
+
+    <string name="right_place">Right: %1$d</string>
+    <string name="undo">Undo a stroke</string>
+    <string name="clear">Clear</string>
+    <string name="you_wrote">You wrote</string>
+    <string name="you_wrote_right">You wrote it right</string>
+    <string name="you_wrote_count">You wrote %1$d characters. The test asks for at least %2$d.</string>
+    <string name="right_answer">Right answer</string>
+    <string name="nothing_yet">Nothing yet</string>
+    <string name="good_answers">Good answers</string>
+    <string name="write_here">Write here in Chinese</string>
+    <string name="at_least">%1$d of at least %2$d characters</string>
+    <string name="long_enough">%1$d characters, long enough</string>
+    <string name="characters">%1$d characters</string>
+
+    <plurals name="still_empty">
+        <item quantity="one">%1$d question is still empty. Tap a number to go there.</item>
+        <item quantity="other">%1$d questions are still empty. Tap a number to go there.</item>
+    </plurals>
+    <string name="all_filled">Every question has an answer.</string>
+    <string name="written">Written</string>
+    <string name="empty">Empty</string>
+    <string name="check_answers">Check answers</string>
+
+    <string name="of_max">of %1$d</string>
+    <string-array name="grades">
+        <item>加油</item>
+        <item>合格</item>
+        <item>优秀</item>
+    </string-array>
+    <string-array name="grade_pinyin">
+        <item>jiāyóu</item>
+        <item>hégé</item>
+        <item>yōuxiù</item>
+    </string-array>
+    <string-array name="grade_meaning">
+        <item>Keep going, you can do it</item>
+        <item>Passed</item>
+        <item>Excellent</item>
+    </string-array>
+    <string name="right">right</string>
+    <string name="wrong">wrong</string>
+    <string name="empty_count">empty</string>
+    <string name="section_score">%1$d of 100</string>
+    <string name="not_scored">Not scored, compare it</string>
+    <string name="see_mistakes">See mistakes</string>
+    <string name="see_answers">See the answers</string>
+    <string name="question_number">Question %1$d</string>
+
+    <string name="about">About and sources</string>
+    <string name="close">Close</string>
+    <string name="about_text">Word list: HSK syllabus, November 2025 (CLEC / Chinese Testing International), transcribed by hsk-tutor.com.\n\nMeanings: Tiagodfs/hsk-3.0-dataset (CC0) and complete-hsk-vocabulary (MIT), edited for this app.\n\nWords: audio-cmn by Chen Wang, Yue Tan, Nicolas Vion and Hugo Pierre Lopez (CC BY-SA 4.0), and Lingua Libre recordings by Luilui6666 (CC BY-SA 4.0) and CanonNi (CC0). 924 words are spoken by the Android speech engine of Google.\n\nWorkbooks: the questions were written for this app in the format of the HSK. They are not questions of a real test. All voices are computer voices of the Android speech engine of Google.\n\nStrokes: Hanzi Writer data, from Make Me a Hanzi (Arphic Public License).\n\nFont and icons: Elms Sans (SIL Open Font License) and Material Symbols (Apache License 2.0).\n\nHanLian is a student project and is not connected with the HSK organisers.</string>
+</resources>

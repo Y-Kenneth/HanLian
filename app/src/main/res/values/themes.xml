@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.HanLian" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="android:colorBackground">@color/surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="colorOnBackground">@color/on_surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceInverse">@color/message</item>
+        <item name="colorOnSurfaceInverse">@color/on_ink</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="pictureBlue">@color/primary</item>
+        <item name="pictureInk">@color/on_surface</item>
+        <item name="picturePaper">@color/surface</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.HanLian.Display</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.HanLian.Headline</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.HanLian.Meaning</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.HanLian.Meaning</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.HanLian.Title</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.HanLian.Body</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.HanLian.Title</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.HanLian.Label</item>
+        <item name="materialButtonStyle">@style/Widget.HanLian.Button</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.HanLian.Dialog</item>
+    </style>
+
+    <!-- Always black, like the icon -->
+    <style name="Theme.HanLian.Opening">
+        <item name="android:windowBackground">@color/logo_black</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="31">@color/logo_black</item>
+    </style>
+
+    <!-- The same layout on a black block -->
+    <style name="ThemeOverlay.HanLian.Ink" parent="">
+        <item name="colorSurface">@color/ink</item>
+        <item name="colorOnSurface">@color/on_ink</item>
+        <item name="colorOnSurfaceVariant">@color/on_ink_variant</item>
+        <item name="colorOutline">@color/ink_line</item>
+    </style>
+
+    <!-- An answer: open, chosen, right, right and chosen, wrong. The secondary colour is its box. -->
+    <style name="ThemeOverlay.HanLian.Answer" parent="">
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorSecondary">@android:color/transparent</item>
+        <item name="colorOnSecondary">@color/on_surface</item>
+        <item name="colorOutline">@color/box_line</item>
+    </style>
+
+    <style name="ThemeOverlay.HanLian.Answer.Chosen">
+        <item name="colorSurface">@color/tint</item>
+        <item name="colorSecondary">@color/on_surface</item>
+        <item name="colorOnSecondary">@color/surface</item>
+        <item name="colorOutline">@color/on_surface</item>
+    </style>
+
+    <style name="ThemeOverlay.HanLian.Answer.Right">
+        <item name="colorSurface">@color/primary</item>
+        <item name="colorOnSurface">@color/on_primary</item>
+        <item name="colorOnSurfaceVariant">@color/on_primary</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorOutline">@color/on_primary</item>
+        <item name="pictureBlue">@color/logo_white</item>
+        <item name="pictureInk">@color/logo_black</item>
+        <item name="picturePaper">@color/primary</item>
+    </style>
+
+    <style name="ThemeOverlay.HanLian.Answer.Right.Chosen">
+        <item name="colorSecondary">@color/on_primary</item>
+        <item name="colorOnSecondary">@color/logo_white</item>
+    </style>
+
+    <style name="ThemeOverlay.HanLian.Answer.Wrong">
+        <item name="colorSurface">@color/ink</item>
+        <item name="colorOnSurface">@color/on_ink</item>
+        <item name="colorOnSurfaceVariant">@color/on_ink_variant</item>
+        <item name="colorOnSecondary">@color/on_ink</item>
+        <item name="colorOutline">@color/on_ink</item>
+        <item name="pictureInk">@color/on_ink</item>
+        <item name="picturePaper">@color/ink</item>
+    </style>
+
+    <!-- Every workbook has its own cover. The secondary colour is the big number. -->
+    <style name="ThemeOverlay.HanLian.Cover1" parent="">
+        <item name="colorSurface">@color/ink</item>
+        <item name="colorOnSurface">@color/on_ink</item>
+        <item name="colorOnSurfaceVariant">@color/on_ink_variant</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOutline">@color/ink</item>
+    </style>
+
+    <style name="ThemeOverlay.HanLian.Cover2" parent="">
+        <item name="colorSurface">@color/primary</item>
+        <item name="colorOnSurface">@color/on_primary</item>
+        <item name="colorOnSurfaceVariant">@color/on_primary</item>
+        <item name="colorPrimary">@color/logo_black</item>
+        <item name="colorOnPrimary">@color/logo_blue</item>
+        <item name="colorSecondary">@color/logo_black</item>
+        <item name="colorOutline">@color/primary</item>
+    </style>
+
+    <style name="ThemeOverlay.HanLian.Cover3" parent="">
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOutline">@color/on_surface</item>
+    </style>
+
+    <style name="ThemeOverlay.HanLian.Cover4" parent="">
+        <item name="colorSurface">@color/cover_tint</item>
+        <item name="colorOnSurface">@color/logo_black</item>
+        <item name="colorOnSurfaceVariant">@color/logo_black</item>
+        <item name="colorSecondary">@color/logo_black</item>
+        <item name="colorOutline">@color/cover_tint</item>
+    </style>
+
+    <style name="ThemeOverlay.HanLian.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/on_surface</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Material3.Corner.None</item>
+    </style>
+
+    <style name="TextAppearance.HanLian.Display" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:fontFamily">@font/elms_light</item>
+        <item name="fontFamily">@font/elms_light</item>
+        <item name="android:letterSpacing">-0.045</item>
+    </style>
+
+    <style name="TextAppearance.HanLian.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:fontFamily">@font/elms_regular</item>
+        <item name="fontFamily">@font/elms_regular</item>
+        <item name="android:textSize">36sp</item>
+        <item name="android:letterSpacing">-0.04</item>
+        <item name="lineHeight">42sp</item>
+    </style>
+
+    <style name="TextAppearance.HanLian.Meaning" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:fontFamily">@font/elms_regular</item>
+        <item name="fontFamily">@font/elms_regular</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.HanLian.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:fontFamily">@font/elms_medium</item>
+        <item name="fontFamily">@font/elms_medium</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <style name="TextAppearance.HanLian.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:fontFamily">@font/elms_regular</item>
+        <item name="fontFamily">@font/elms_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="lineHeight">22sp</item>
+    </style>
+
+    <style name="TextAppearance.HanLian.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:fontFamily">@font/elms_medium</item>
+        <item name="fontFamily">@font/elms_medium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- Square blocks in a row. The activated one is black. -->
+    <style name="Widget.HanLian.Button" parent="Widget.Material3.Button">
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">@color/button_text</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="backgroundTint">@color/button_fill</item>
+        <item name="cornerRadius">0dp</item>
+        <item name="elevation">0dp</item>
+        <item name="iconPadding">10dp</item>
+        <item name="iconSize">20dp</item>
+        <item name="iconTint">@color/button_text</item>
+    </style>
+
+    <style name="Widget.HanLian.Button.Previous">
+        <item name="android:text">@string/previous</item>
+        <item name="icon">@drawable/ic_back</item>
+        <item name="iconGravity">textStart</item>
+    </style>
+
+    <style name="Widget.HanLian.Button.Next">
+        <item name="android:text">@string/next</item>
+        <item name="icon">@drawable/ic_forward</item>
+        <item name="iconGravity">textEnd</item>
+    </style>
+
+    <style name="Widget.HanLian.Button.Tool">
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">6dp</item>
+    </style>
+
+    <style name="Widget.HanLian.Sound" parent="Widget.AppCompat.ImageButton">
+        <item name="android:background">@drawable/sound_outline</item>
+        <item name="android:contentDescription">@string/listen</item>
+        <item name="android:foreground">?attr/selectableItemBackground</item>
+        <item name="srcCompat">@drawable/ic_sound</item>
+    </style>
+
+    <!-- The HSK levels above a page, the chosen one has a blue line -->
+    <style name="Widget.HanLian.Level" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:background">@drawable/level_line</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:textAppearance">?attr/textAppearanceTitleMedium</item>
+        <item name="android:textColor">@color/level_text</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Two words next to each other, the chosen one is black -->
+    <style name="Widget.HanLian.Size" parent="Widget.HanLian.Level">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:background">@drawable/size_fill</item>
+        <item name="android:paddingHorizontal">10dp</item>
+        <item name="android:textColor">@color/size_text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Widget.HanLian.Text" parent="Widget.AppCompat.TextView">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:lineSpacingMultiplier">1.25</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <!-- The box of an answer with its letter or number -->
+    <style name="Widget.HanLian.Box" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">34dp</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:background">@drawable/box</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
+        <item name="android:textColor">?attr/colorOnSecondary</item>
+    </style>
+
+    <style name="Widget.HanLian.Load" parent="Widget.AppCompat.ProgressBar.Horizontal">
+        <item name="android:max">100</item>
+        <item name="android:progressDrawable">@drawable/load_fill</item>
+    </style>
+</resources>

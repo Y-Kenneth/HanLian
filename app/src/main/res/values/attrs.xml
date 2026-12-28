@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The pictures of the questions change their colours with the answer -->
+    <attr name="pictureBlue" format="color" />
+    <attr name="pictureInk" format="color" />
+    <attr name="picturePaper" format="color" />
+</resources>
