@@ -22,7 +22,7 @@ public class HanLianDBHelper extends SQLiteOpenHelper {
                     "syllables TEXT NOT NULL)";
     private static final String CREATE_SAVED =
             "CREATE TABLE saved (word_id INTEGER PRIMARY KEY NOT NULL)";
-    // The workbooks that can be downloaded
+    // The workbooks of all levels
     private static final String CREATE_BOOK =
             "CREATE TABLE book (" +
                     "level INTEGER NOT NULL," +
