@@ -13,20 +13,16 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.hanlian.R;
-import com.example.hanlian.data.BookFiles;
 import com.example.hanlian.data.LevelStore;
 import com.example.hanlian.data.SQLiteBookDao;
 import com.example.hanlian.logic.Score;
 import com.example.hanlian.model.Book;
-import com.example.hanlian.net.BookLoader;
 import com.example.hanlian.view.StrokeView;
 import com.example.hanlian.view.TicksView;
 import com.google.android.material.color.MaterialColors;
@@ -49,11 +45,10 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
     private Button btnLeft;
     private View btnStart;
     private TextView tvStart;
-    private ProgressBar barLoad;
 
     private List<Book> books = new ArrayList<>();
     private Book book;
-    private boolean loading;
+    private String shownCover;
 
     @Override
     protected String getPageName() {
@@ -77,10 +72,11 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
         btnLeft = view.findViewById(R.id.btn_left);
         btnStart = view.findViewById(R.id.btn_start);
         tvStart = view.findViewById(R.id.tv_start);
-        barLoad = view.findViewById(R.id.bar_load);
         btnLeft.setOnClickListener(this);
         btnStart.setOnClickListener(this);
         prepareSwipe();
+        shownCover = null;
+        loadLevel();
     }
 
     private void prepareSwipe() {
@@ -147,11 +143,9 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
     }
 
     private void chooseBook(Book chosen) {
-        if (!loading) {
-            book = chosen;
-            store.setBook(level, book.number);
-            showBook();
-        }
+        book = chosen;
+        store.setBook(level, book.number);
+        showBook();
     }
 
     private void showBook() {
@@ -166,16 +160,11 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
         showButtons();
     }
 
-    private LayoutInflater inflaterOf(Book of) {
-        int theme = COVERS[(of.number - 1) % COVERS.length];
-        return LayoutInflater.from(new ContextThemeWrapper(getContext(), theme));
-    }
-
     private void showTabs() {
         panelBooks.removeAllViews();
         float density = getResources().getDisplayMetrics().density;
         for (final Book other : books) {
-            TextView tab = (TextView) inflaterOf(other)
+            TextView tab = (TextView) getLayoutInflater()
                     .inflate(R.layout.item_book_tab, panelBooks, false);
             tab.setText(getString(R.string.workbook, other.number));
             tab.setSelected(other == book);
@@ -203,9 +192,17 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
         });
     }
 
+    // The same cover is not built again. Its number is written when the page is open.
     private void showCover() {
+        String wanted = book.fileName() + book.checked;
+        if (wanted.equals(shownCover)) {
+            return;
+        }
+        shownCover = isResumed() ? wanted : null;
+        int theme = COVERS[(book.number - 1) % COVERS.length];
         panelCover.removeAllViews();
-        View cover = inflaterOf(book).inflate(R.layout.view_cover, panelCover, false);
+        View cover = LayoutInflater.from(new ContextThemeWrapper(getContext(), theme))
+                .inflate(R.layout.view_cover, panelCover, false);
         panelCover.addView(cover);
         TextView tvLevel = cover.findViewById(R.id.cover_level);
         TextView tvBook = cover.findViewById(R.id.cover_book);
@@ -229,7 +226,9 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
             number.setInk(MaterialColors.getColor(number,
                     com.google.android.material.R.attr.colorSecondary));
             number.setGhost(Color.TRANSPARENT);
-            number.writeHanzi(LEVEL_NUMBERS.substring(book.level - 1, book.level));
+            if (isResumed()) {
+                number.writeHanzi(LEVEL_NUMBERS.substring(book.level - 1, book.level));
+            }
         }
     }
 
@@ -315,7 +314,6 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
     private void showButtons() {
         btnLeft.setVisibility(book.checked || isStarted() ? View.VISIBLE : View.GONE);
         btnLeft.setText(book.checked ? R.string.do_it_again : R.string.answer_sheet);
-        barLoad.setProgress(0);
         if (book.checked) {
             tvStart.setText(R.string.see_result);
         } else {
@@ -325,7 +323,7 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
 
     @Override
     public void onClick(View v) {
-        if (book == null || loading) {
+        if (book == null) {
             return;
         }
         if (v == btnStart) {
@@ -375,41 +373,7 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
         }).start();
     }
 
-    // The first time a workbook has to be put on the phone
-    private void openBook(final int page) {
-        final Book opened = book;
-        if (loading) {
-            return;
-        }
-        if (new BookFiles(requireContext()).isReady(opened)) {
-            PaperActivity.open(requireContext(), opened, page);
-            return;
-        }
-        loading = true;
-        tvStart.setText(R.string.getting_paper);
-        new BookLoader(requireContext().getApplicationContext()).load(opened,
-                new BookLoader.OnLoadListener() {
-                    @Override
-                    public void onProgress(int percent) {
-                        if (getView() != null) {
-                            barLoad.setProgress(percent);
-                        }
-                    }
-
-                    @Override
-                    public void onFinish(boolean success) {
-                        loading = false;
-                        if (getView() == null) {
-                            return;
-                        }
-                        showButtons();
-                        if (!success) {
-                            Toast.makeText(getContext(), R.string.book_failed,
-                                    Toast.LENGTH_LONG).show();
-                        } else if (isResumed() && opened == book) {
-                            PaperActivity.open(requireContext(), opened, page);
-                        }
-                    }
-                });
+    private void openBook(int page) {
+        PaperActivity.open(requireContext(), book, page);
     }
 }

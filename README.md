@@ -33,7 +33,7 @@ HanLian is an Android app for learning Chinese with the words and the test forma
 - An answer sheet, a score and the right answers after the check
 - Texts that cannot be scored are shown next to good answers
 
-The app also works without internet.
+All workbooks and sounds are inside the app, so it also works without internet.
 
 ## How it is built
 
@@ -43,7 +43,7 @@ The app is written in Java with XML layouts and Material 3.
 |---|---|
 | Data storage | `data/`: SQLite for words, saved words and answers, `SharedPreferences` for the last choices, files for the workbooks |
 | Dynamic interfaces | `ui/`: fragments for every form of question, `RecyclerView` with different rows, `view/`: custom views for strokes, writing, tones and the sound |
-| Networking | `net/`: OkHttp loads the word lists and the workbooks, a copy inside the app is used without a connection |
+| Networking | `net/`: OkHttp loads the word lists on the first start, a copy inside the app is used without a connection |
 | Multithreading | `net/LevelLoader` loads six levels at the same time, all database and file work runs in threads and returns with `runOnUiThread` or a `Handler` |
 
 ```
@@ -79,7 +79,7 @@ Or on the command line:
 
 ## Workbooks
 
-The app reads `app/src/main/assets/books/books.json` from this repository. A new workbook appears in the app when its zip file and its line in the list are added here. A changed workbook needs a higher `version` and a new file name, for example `h1b2v3.zip` for HSK 1, workbook 2, version 3.
+The workbooks are in `app/src/main/assets/books/`: the list `books.json` and one zip file with the questions and sounds of each workbook. The app unpacks a workbook when it is opened for the first time. A changed workbook needs a higher `version` and a new file name, for example `h1b2v3.zip` for HSK 1, workbook 2, version 3.
 
 ## Sources
 

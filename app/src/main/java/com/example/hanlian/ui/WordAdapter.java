@@ -27,6 +27,8 @@ public class WordAdapter extends RecyclerView.Adapter<WordAdapter.Holder> {
     public static final int COLUMNS = 2;
     // A large word needs another layout than a small one
     private static final int LARGE_WORD = 3;
+    // More rows than a screen has, so a change of the size can use them again
+    private static final int KEPT_ROWS = 20;
 
     private final List<WordRow> rows = new ArrayList<>();
     private final OnItemClickListener listener;
@@ -43,14 +45,21 @@ public class WordAdapter extends RecyclerView.Adapter<WordAdapter.Holder> {
         notifyDataSetChanged();
     }
 
+    public void setLarge(boolean large) {
+        this.large = large;
+        notifyDataSetChanged();
+    }
+
     // Two large words stand next to each other, all other rows are wide
     public GridLayoutManager.SpanSizeLookup getSpanSizes() {
-        return new GridLayoutManager.SpanSizeLookup() {
+        GridLayoutManager.SpanSizeLookup sizes = new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
                 return getItemViewType(position) == LARGE_WORD ? 1 : COLUMNS;
             }
         };
+        sizes.setSpanIndexCacheEnabled(true);
+        return sizes;
     }
 
     // The letter that this row belongs to, null in a list without letters
@@ -90,6 +99,13 @@ public class WordAdapter extends RecyclerView.Adapter<WordAdapter.Holder> {
     public int getItemViewType(int position) {
         int type = rows.get(position).type;
         return type == WordRow.WORD && large ? LARGE_WORD : type;
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        for (int type = WordRow.LETTER; type <= LARGE_WORD; type++) {
+            recyclerView.getRecycledViewPool().setMaxRecycledViews(type, KEPT_ROWS);
+        }
     }
 
     @NonNull

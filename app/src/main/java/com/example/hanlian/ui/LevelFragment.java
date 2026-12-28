@@ -31,13 +31,13 @@ public abstract class LevelFragment extends Fragment
         super.onViewCreated(view, savedInstanceState);
         store = new LevelStore(requireContext());
         group = view.findViewById(R.id.level_group);
+        level = store.getLevel(getPageName());
+        group.check(BUTTONS[level]);
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        level = store.getLevel(getPageName());
-        group.check(BUTTONS[level]);
         group.setOnCheckedChangeListener(this);
         loadLevel();
     }

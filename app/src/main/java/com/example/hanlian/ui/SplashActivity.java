@@ -15,12 +15,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.hanlian.R;
+import com.example.hanlian.data.BookFiles;
 import com.example.hanlian.data.SQLiteBookDao;
 import com.example.hanlian.data.SQLiteWordDao;
-import com.example.hanlian.net.BookLoader;
 import com.example.hanlian.net.LevelLoader;
 import com.example.hanlian.view.BrushBar;
 import com.example.hanlian.view.StrokeView;
+
+import java.io.IOException;
 
 // Writes the name in 1.5 seconds and shows the progress for 3 seconds.
 // The first start gets all word lists in this time.
@@ -89,8 +91,22 @@ public class SplashActivity extends AppCompatActivity {
 
         loader = new LevelLoader(getApplicationContext(), new SQLiteWordDao(this));
         loader.start();
-        new BookLoader(getApplicationContext()).loadList(new SQLiteBookDao(this));
+        saveBooks();
         startTime = System.currentTimeMillis();
+    }
+
+    private void saveBooks() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    new SQLiteBookDao(SplashActivity.this)
+                            .saveList(new BookFiles(SplashActivity.this).readList());
+                } catch (IOException e) {
+                    throw new IllegalStateException("the list of workbooks is missing", e);
+                }
+            }
+        }).start();
     }
 
     private void prepareName(StrokeView view, int text) {

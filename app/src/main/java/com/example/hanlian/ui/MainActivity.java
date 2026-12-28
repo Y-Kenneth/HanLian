@@ -27,7 +27,9 @@ public class MainActivity extends AppCompatActivity {
         viewPager.setAdapter(new MainPagerAdapter(this));
         // A swipe changes the workbook, not the page
         viewPager.setUserInputEnabled(false);
-        new TabLayoutMediator(tabLayout, viewPager,
+        // Both pages are ready before they are opened
+        viewPager.setOffscreenPageLimit(1);
+        new TabLayoutMediator(tabLayout, viewPager, true, false,
                 new TabLayoutMediator.TabConfigurationStrategy() {
                     @Override
                     public void onConfigureTab(@NonNull TabLayout.Tab tab, int position) {

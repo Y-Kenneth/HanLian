@@ -7,4 +7,4 @@
     android:gravity="center"
     android:maxLines="1"
     android:textAppearance="?attr/textAppearanceBodyMedium"
-    android:textColor="?attr/colorOnSurface" />
+    android:textColor="@color/book_tab_text" />

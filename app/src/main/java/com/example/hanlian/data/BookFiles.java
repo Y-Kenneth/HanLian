@@ -18,20 +18,33 @@ import java.util.zip.ZipInputStream;
 
 // The questions and sounds of the workbooks, every workbook has its own folder
 public class BookFiles {
-    public interface OnFileListener {
-        void onFile(int count);
-    }
-
+    private static final String LIST = "books/books.json";
     private static final String QUESTIONS = "questions.json";
 
+    private final Context context;
     private final File root;
 
     public BookFiles(Context context) {
+        this.context = context;
         root = new File(context.getFilesDir(), "books");
     }
 
-    public boolean isReady(Book book) {
-        return folder(book).exists();
+    public Book[] readList() throws IOException {
+        return new Gson().fromJson(AssetText.read(context, LIST), Book[].class);
+    }
+
+    // All workbooks come with the app. The files are unpacked when a workbook is opened first.
+    public void prepare(Book book) throws IOException {
+        synchronized (BookFiles.class) {
+            if (!folder(book).exists()) {
+                InputStream in = context.getAssets().open("books/" + book.fileName() + ".zip");
+                try {
+                    unzip(book, in);
+                } finally {
+                    in.close();
+                }
+            }
+        }
     }
 
     public File getSound(Book book, Question question) {
@@ -48,8 +61,8 @@ public class BookFiles {
         }
     }
 
-    // A stopped download must not look like a finished one, so the folder gets its name last
-    public void unzip(Book book, InputStream in, OnFileListener listener) throws IOException {
+    // A stopped copy must not look like a finished one, so the folder gets its name last
+    private void unzip(Book book, InputStream in) throws IOException {
         File part = new File(root, book.fileName() + ".part");
         delete(part);
         if (!part.mkdirs()) {
@@ -61,7 +74,6 @@ public class BookFiles {
         while ((entry = zip.getNextEntry()) != null) {
             writeFile(new File(part, new File(entry.getName()).getName()), zip);
             count++;
-            listener.onFile(count);
         }
         if (count != book.listening + 1 || !part.renameTo(folder(book))) {
             throw new IOException("the workbook is not complete");

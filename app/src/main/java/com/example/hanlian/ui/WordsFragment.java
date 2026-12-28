@@ -51,6 +51,9 @@ public class WordsFragment extends LevelFragment implements View.OnClickListener
     private List<Word> words = new ArrayList<>();
     private int shownLevel = -1;
     private final Set<Character> open = new HashSet<>();
+    // The row that stays in its place when the size changes, until the user scrolls
+    private int keptRow = RecyclerView.NO_POSITION;
+    private int keptTop;
 
     @Override
     protected String getPageName() {
@@ -88,6 +91,16 @@ public class WordsFragment extends LevelFragment implements View.OnClickListener
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (dy != 0) {
+                    keptRow = RecyclerView.NO_POSITION;
+                    showStickyLetter();
+                }
+            }
+        });
+        recyclerView.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+            @Override
+            public void onLayoutChange(View v, int left, int top, int right, int bottom,
+                                       int oldLeft, int oldTop, int oldRight, int oldBottom) {
                 showStickyLetter();
             }
         });
@@ -108,9 +121,33 @@ public class WordsFragment extends LevelFragment implements View.OnClickListener
             @Override
             public void onCheckedChanged(RadioGroup group, int checkedId) {
                 store.setLarge(checkedId == R.id.btn_large);
-                showRows();
+                changeSize();
             }
         });
+    }
+
+    private void changeSize() {
+        recyclerView.stopScroll();
+        if (keptRow == RecyclerView.NO_POSITION) {
+            findKeptRow();
+        }
+        adapter.setLarge(store.isLarge());
+        if (keptRow != RecyclerView.NO_POSITION) {
+            layoutManager.scrollToPositionWithOffset(keptRow, keptTop);
+        }
+    }
+
+    // The first row that is not behind the letter at the top
+    private void findKeptRow() {
+        int edge = stickyLetter.getVisibility() == View.VISIBLE ? stickyLetter.getHeight() : 0;
+        for (int i = 0; i < recyclerView.getChildCount(); i++) {
+            View row = recyclerView.getChildAt(i);
+            if (row.getTop() >= edge) {
+                keptRow = recyclerView.getChildAdapterPosition(row);
+                keptTop = row.getTop();
+                return;
+            }
+        }
     }
 
     @Override
@@ -155,6 +192,7 @@ public class WordsFragment extends LevelFragment implements View.OnClickListener
             rows = WordList.groupByLevel(
                     found.subList(0, Math.min(WordList.MOST_RESULTS, found.size())));
         }
+        keptRow = RecyclerView.NO_POSITION;
         adapter.submit(rows, store.isLarge());
         letterIndex.setVisibility(grouped ? View.VISIBLE : View.GONE);
         btnCloseAll.setVisibility(grouped && !open.isEmpty() ? View.VISIBLE : View.GONE);
@@ -174,12 +212,6 @@ public class WordsFragment extends LevelFragment implements View.OnClickListener
         } else {
             tvFilter.setText(getString(R.string.hsk_level, level));
         }
-        recyclerView.post(new Runnable() {
-            @Override
-            public void run() {
-                showStickyLetter();
-            }
-        });
     }
 
     // The letter of an open group stays visible, so the group can be closed from everywhere

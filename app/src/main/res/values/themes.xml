@@ -259,9 +259,4 @@
         <item name="android:textAppearance">?attr/textAppearanceBodyMedium</item>
         <item name="android:textColor">?attr/colorOnSecondary</item>
     </style>
-
-    <style name="Widget.HanLian.Load" parent="Widget.AppCompat.ProgressBar.Horizontal">
-        <item name="android:max">100</item>
-        <item name="android:progressDrawable">@drawable/load_fill</item>
-    </style>
 </resources>

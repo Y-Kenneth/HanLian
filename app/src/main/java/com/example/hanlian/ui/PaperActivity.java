@@ -109,8 +109,9 @@ public class PaperActivity extends AppCompatActivity implements View.OnClickList
                     }
                 }
                 try {
-                    result.questions = new BookFiles(PaperActivity.this)
-                            .readQuestions(result.book);
+                    BookFiles files = new BookFiles(PaperActivity.this);
+                    files.prepare(result.book);
+                    result.questions = files.readQuestions(result.book);
                     result.answers = dao.getAnswers(result.book);
                 } catch (IOException e) {
                     result.questions = null;
@@ -171,7 +172,7 @@ public class PaperActivity extends AppCompatActivity implements View.OnClickList
             showTitle(question);
         }
         getSupportFragmentManager().beginTransaction()
-                .replace(R.id.paper_page, fragment).commitAllowingStateLoss();
+                .replace(R.id.paper_page, fragment).commitNowAllowingStateLoss();
         showTop();
         showButtons();
     }

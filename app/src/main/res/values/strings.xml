@@ -102,8 +102,7 @@
     <string name="compare">Compare</string>
     <string name="start">Start</string>
     <string name="continue_paper">Continue</string>
-    <string name="getting_paper">Getting the workbook</string>
-    <string name="book_failed">This workbook needs the internet. Please try again.</string>
+    <string name="book_failed">This workbook could not be opened. Please check the free space on the phone.</string>
     <string name="answer_sheet">Answer sheet</string>
     <string name="do_it_again">Do it again</string>
     <string name="again_question">Do it again?</string>
