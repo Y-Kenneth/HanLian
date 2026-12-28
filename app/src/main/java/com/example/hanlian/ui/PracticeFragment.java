@@ -11,6 +11,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -41,6 +42,7 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
             R.style.ThemeOverlay_HanLian_Cover2, R.style.ThemeOverlay_HanLian_Cover3,
             R.style.ThemeOverlay_HanLian_Cover4};
 
+    private HorizontalScrollView scrollBooks;
     private LinearLayout panelBooks;
     private ViewGroup panelCover;
     private LinearLayout panelSections;
@@ -68,6 +70,7 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        scrollBooks = view.findViewById(R.id.scroll_books);
         panelBooks = view.findViewById(R.id.panel_books);
         panelCover = view.findViewById(R.id.panel_cover);
         panelSections = view.findViewById(R.id.panel_sections);
@@ -170,7 +173,6 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
 
     private void showTabs() {
         panelBooks.removeAllViews();
-        panelBooks.setWeightSum(Math.max(COVERS.length, books.size()));
         float density = getResources().getDisplayMetrics().density;
         for (final Book other : books) {
             TextView tab = (TextView) inflaterOf(other)
@@ -179,6 +181,7 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
             tab.setSelected(other == book);
             if (other == book) {
                 tab.getLayoutParams().height = Math.round(48 * density);
+                scrollTo(tab);
             }
             tab.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -188,6 +191,16 @@ public class PracticeFragment extends LevelFragment implements View.OnClickListe
             });
             panelBooks.addView(tab);
         }
+    }
+
+    private void scrollTo(final View tab) {
+        scrollBooks.post(new Runnable() {
+            @Override
+            public void run() {
+                int space = scrollBooks.getWidth() - tab.getWidth();
+                scrollBooks.smoothScrollTo(tab.getLeft() - space / 2, 0);
+            }
+        });
     }
 
     private void showCover() {

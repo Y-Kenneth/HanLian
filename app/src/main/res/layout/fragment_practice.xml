@@ -12,14 +12,21 @@
         android:layout_height="1dp"
         android:background="?attr/colorOutlineVariant" />
 
-    <LinearLayout
-        android:id="@+id/panel_books"
+    <HorizontalScrollView
+        android:id="@+id/scroll_books"
         android:layout_width="match_parent"
         android:layout_height="58dp"
-        android:baselineAligned="false"
-        android:gravity="bottom"
-        android:orientation="horizontal"
-        android:paddingHorizontal="16dp" />
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/panel_books"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:gravity="bottom"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp" />
+    </HorizontalScrollView>
 
     <FrameLayout
         android:id="@+id/panel_cover"
