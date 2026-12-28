@@ -27,7 +27,7 @@ HanLian is an Android app for learning Chinese with the words and the test forma
 
 **Workbooks**
 
-- 9 workbooks with 564 questions: listening, reading and writing
+- 24 workbooks with 1,576 questions, four for every level: listening, reading and writing
 - The number of questions and the time follow the real test of each level
 - A player for the listening part that can pause, go back and be dragged
 - An answer sheet, a score and the right answers after the check
