@@ -91,7 +91,7 @@ The workbooks are in `app/src/main/assets/books/`: the list `books.json` and one
 | Sound of the words | [audio-cmn](https://github.com/hugolpz/audio-cmn) by Chen Wang, Yue Tan, Nicolas Vion and Hugo Pierre Lopez | CC BY-SA 4.0 |
 | | [Lingua Libre](https://lingualibre.org) recordings by Luilui6666 | CC BY-SA 4.0 |
 | | Lingua Libre recordings by CanonNi | CC0 |
-| Strokes | [Hanzi Writer data](https://github.com/chanind/hanzi-writer-data), from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) | [Arphic Public License](https://github.com/chanind/hanzi-writer-data/blob/master/ARPHICPL.TXT) |
+| Strokes | [Hanzi Writer data](https://github.com/chanind/hanzi-writer-data), from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) | [Arphic Public License](app/src/main/assets/licenses/ARPHICPL.TXT) |
 | Font | [Elms Sans](https://github.com/mara-aa/elms-sans) | [SIL Open Font License](app/src/main/assets/licenses/elms_sans_ofl.txt) |
 | Icons | [Material Symbols](https://github.com/google/material-design-icons) | Apache License 2.0 |
 
